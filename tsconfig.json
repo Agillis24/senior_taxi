@@ -12,6 +12,5 @@
     "skipLibCheck": true,
     "isolatedModules": true
   },
-  "include": ["src", "vite.config.ts"],
-  "exclude": ["src/components/ui"]
+  "include": ["src", "vite.config.ts"]
 }
