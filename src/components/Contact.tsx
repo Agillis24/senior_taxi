@@ -16,7 +16,7 @@ export function Contact() {
 
         <div className="max-w-4xl mx-auto">
           {/* Velký modrý box – email info */}
-          <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-8 sm:p-10 rounded-2xl text-center text-white shadow-xl">
+          <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-5 sm:p-10 rounded-2xl text-center text-white shadow-xl">
             <h3 className="text-2xl font-bold">Napište nám</h3>
             <p className="text-blue-100 mt-2 mb-6 text-lg">
               Odpovíme do 24 hodin
@@ -28,19 +28,19 @@ export function Contact() {
                 href="mailto:info@seniortaxiostrava.cz"
                 className="
                   w-full max-w-md
-                  flex items-center justify-center gap-3
+                  flex items-center justify-center gap-2 sm:gap-3
                   bg-white text-blue-600
-                  px-6 sm:px-10 py-4
+                  px-3 sm:px-10 py-4
                   rounded-lg
                   hover:bg-gray-100 transition
-                  font-bold text-base sm:text-lg
+                  font-bold text-sm min-[360px]:text-base sm:text-lg
                   shadow-lg
                   mx-auto
                   focus:outline-none focus:ring-2 focus:ring-white/70 focus:ring-offset-2 focus:ring-offset-blue-700
                 "
               >
-                <Mail size={22} className="shrink-0" />
-                <span className="truncate">info@seniortaxiostrava.cz</span>
+                <Mail size={22} className="shrink-0" aria-hidden="true" />
+                <span className="break-all">info@seniortaxiostrava.cz</span>
               </a>
             </div>
 

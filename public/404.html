@@ -4,21 +4,48 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,follow" />
-    <title>Načítám…</title>
-    <script>
-      (function () {
-        var path = window.location.pathname;
-        var search = window.location.search || "";
-        var hash = window.location.hash || "";
-
-        if (path === "/" || path === "") return;
-
-        var original = path + search + hash;
-        var target = "/?p=" + encodeURIComponent(original);
-
-        window.location.replace(target);
-      })();
-    </script>
+    <title>Stránka nenalezena | Senior Taxi Ostrava</title>
+    <link rel="icon" href="/favicon.ico" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        color: #101828;
+        text-align: center;
+      }
+      main {
+        padding: 2rem 1rem;
+        font-size: 1.25rem;
+        line-height: 1.6;
+      }
+      h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+      }
+      a {
+        color: #1447e6;
+      }
+      a.button {
+        display: inline-block;
+        margin: 0.5rem 0 1rem;
+        padding: 1rem 2rem;
+        border-radius: 0.625rem;
+        background: #155dfc;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <main>
+      <h1>Tuto stránku jsme nenašli</h1>
+      <p>Odkaz je možná starý nebo obsahuje překlep.</p>
+      <a class="button" href="/">Přejít na úvodní stránku</a>
+      <p>Potřebujete odvoz? Zavolejte <a href="tel:+420608771144">+420&nbsp;608&nbsp;771&nbsp;144</a>.</p>
+    </main>
+  </body>
 </html>
