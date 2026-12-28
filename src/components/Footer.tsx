@@ -1,13 +1,16 @@
 import { Phone, Mail, MapPin, Facebook, Instagram } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  // HTML vzniká při buildu, aktuální rok proto doplní až prohlížeč
+  const [currentYear, setCurrentYear] = useState(__BUILD_YEAR__);
+  useEffect(() => setCurrentYear(new Date().getFullYear()), []);
 
   return (
     <footer className="bg-gray-900 text-white py-12">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-4 gap-8 mb-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           {/* Firma + identifikace */}
           <div className="md:col-span-2">
             <div className="mb-4">
@@ -77,7 +80,7 @@ export function Footer() {
             <h4 className="font-bold mb-4">Kontakt</h4>
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-gray-400">
-                <Phone size={16} />
+                <Phone size={16} aria-hidden="true" />
                 <a
                   href="tel:+420608771144"
                   className="hover:text-white transition"
@@ -87,7 +90,7 @@ export function Footer() {
               </li>
 
               <li className="flex items-center gap-2 text-gray-400">
-                <Mail size={16} />
+                <Mail size={16} aria-hidden="true" />
                 <a
                   href="mailto:info@seniortaxiostrava.cz"
                   className="hover:text-white transition"
@@ -97,7 +100,7 @@ export function Footer() {
               </li>
 
               <li className="flex items-start gap-2 text-gray-400">
-                <MapPin size={16} className="mt-1 flex-shrink-0" />
+                <MapPin size={16} className="mt-1 flex-shrink-0" aria-hidden="true" />
                 <span>Krůčkova 359/7, Svinov, 721 00 Ostrava</span>
               </li>
 
@@ -110,7 +113,7 @@ export function Footer() {
                   className="hover:text-white transition"
                   aria-label="Facebook Senior Taxi Ostrava"
                 >
-                  <Facebook size={16} />
+                  <Facebook size={24} aria-hidden="true" />
                 </a>
 
                 <a
@@ -120,7 +123,7 @@ export function Footer() {
                   className="hover:text-white transition"
                   aria-label="Instagram Senior Taxi Ostrava"
                 >
-                  <Instagram size={16} />
+                  <Instagram size={24} aria-hidden="true" />
                 </a>
               </li>
             </ul>

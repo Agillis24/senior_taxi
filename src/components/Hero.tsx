@@ -1,55 +1,11 @@
 import { Phone } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import heroImage from "../assets/hero.png";
+import hero640 from "../assets/hero-640.webp";
+import hero960 from "../assets/hero-960.webp";
+import hero1440 from "../assets/hero-1440.webp";
 
 export function Hero() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [fx, setFx] = useState({ y: 0, scale: 1, opacity: 1 });
-
-  useEffect(() => {
-    let raf = 0;
-
-    const clamp = (v: number, min: number, max: number) =>
-      Math.min(max, Math.max(min, v));
-
-    const update = () => {
-      const el = sectionRef.current;
-      if (!el) return;
-
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-
-      const heroCenter = rect.top + rect.height / 2;
-      const viewCenter = vh / 2;
-      const dist = heroCenter - viewCenter;
-
-      const t = clamp(dist / (vh * 0.9), -1, 1);
-
-      const y = -t * 18;
-      const scale = 1 + (1 - Math.abs(t)) * 0.03;
-      const opacity = 0.9 + (1 - Math.abs(t)) * 0.1;
-
-      setFx({ y, scale, opacity });
-    };
-
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
   return (
-    <section ref={sectionRef} className="relative bg-white py-20">
+    <section className="relative bg-white py-20">
       <div className="container mx-auto px-4">
         <div className="grid gap-12 items-center md:grid-cols-2">
           {/* Obrázek – na mobilu první */}
@@ -58,16 +14,15 @@ export function Hero() {
 
             <div className="w-full aspect-[16/9] md:aspect-[4/3] lg:aspect-[16/9]">
               <img
-                src={heroImage}
-                alt="Senior Taxi"
-                loading="eager"
-                className="w-full h-full object-contain object-right will-change-transform"
-                style={{
-                  animation: "heroIntro 900ms ease-out both",
-                  transform: `translateY(${fx.y}px) scale(${fx.scale})`,
-                  opacity: fx.opacity,
-                  transition: "transform 80ms linear, opacity 80ms linear",
-                }}
+                src={hero960}
+                srcSet={`${hero640} 640w, ${hero960} 960w, ${hero1440} 1440w`}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                width={1440}
+                height={810}
+                alt="Vůz Senior Taxi a dvojice seniorů před mapou Moravskoslezského kraje"
+                className="relative w-full h-full object-contain object-right motion-safe:animate-hero-intro"
+                // React 18 zná atribut jen v zápisu malými písmeny
+                {...{ fetchpriority: "high" }}
               />
             </div>
           </div>
@@ -97,15 +52,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      <style>
-        {`
-          @keyframes heroIntro {
-            0% { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(6px); }
-            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-          }
-        `}
-      </style>
     </section>
   );
 }

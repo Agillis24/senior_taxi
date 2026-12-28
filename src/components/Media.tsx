@@ -57,13 +57,9 @@ export function Media() {
     setCurrentSlide((prev) => (prev - 1 + articles.length) % articles.length);
   };
 
-  const getVisibleArticles = () => {
-    const visible = [];
-    for (let i = 0; i < 3; i++) {
-      visible.push(articles[(currentSlide + i) % articles.length]);
-    }
-    return visible;
-  };
+  const visibleArticles = [0, 1, 2].map(
+    (i) => articles[(currentSlide + i) % articles.length]
+  );
 
   return (
     <section id="media" className="py-20 bg-white">
@@ -80,20 +76,20 @@ export function Media() {
           </p>
         </div>
 
-        <div className="relative max-w-6xl mx-auto">
+        <div className="relative max-w-6xl mx-auto flex flex-wrap justify-center gap-4 md:block">
           <button
             onClick={prevSlide}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 bg-white rounded-full p-3 shadow-lg hover:bg-gray-100 transition"
+            className="order-1 md:absolute md:left-0 md:top-1/2 md:-translate-y-1/2 md:-translate-x-4 z-10 bg-white rounded-full p-3 shadow-lg hover:bg-gray-100 transition"
             aria-label="Předchozí články"
             type="button"
           >
             <ChevronLeft className="text-blue-600" size={24} aria-hidden="true" />
           </button>
 
-          <div className="grid md:grid-cols-3 gap-6 px-4">
-            {getVisibleArticles().map((article, index) => (
+          <div className="grid w-full md:grid-cols-3 gap-6 md:px-4" aria-live="polite">
+            {visibleArticles.map((article) => (
               <div
-                key={index}
+                key={article.url}
                 className="bg-gray-50 p-6 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition"
               >
                 <div className="flex items-center gap-2 text-blue-600 mb-3">
@@ -112,6 +108,7 @@ export function Media() {
                     className="text-blue-600 hover:text-blue-700 flex items-center gap-1 text-sm"
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`Číst článek: ${article.title}`}
                   >
                     Číst
                     <ExternalLink size={16} aria-hidden="true" />
@@ -123,7 +120,7 @@ export function Media() {
 
           <button
             onClick={nextSlide}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 bg-white rounded-full p-3 shadow-lg hover:bg-gray-100 transition"
+            className="order-1 md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 md:translate-x-4 z-10 bg-white rounded-full p-3 shadow-lg hover:bg-gray-100 transition"
             aria-label="Další články"
             type="button"
           >

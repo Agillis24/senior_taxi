@@ -1,17 +1,19 @@
 import { Mail, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.webp";
+
+const navLinkClasses = "text-gray-700 hover:text-blue-600 transition";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
   const location = useLocation();
 
-  // Zavři mobilní menu po změně URL
+  // Zavři mobilní menu po každé navigaci, i na právě otevřenou stránku
   useEffect(() => {
     setMobileMenuOpen(false);
-  }, [location.pathname]);
+  }, [location.key]);
 
   // Výpočet výšky headeru pro scroll offset
   useEffect(() => {
@@ -23,26 +25,10 @@ export function Header() {
       document.documentElement.style.setProperty("--header-h", `${h}px`);
     };
 
-    setVar();
-
     const ro = new ResizeObserver(setVar);
     ro.observe(el);
-
-    window.addEventListener("resize", setVar);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", setVar);
-    };
+    return () => ro.disconnect();
   }, []);
-
-  useEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-    const h = el.getBoundingClientRect().height;
-    document.documentElement.style.setProperty("--header-h", `${h}px`);
-  }, [mobileMenuOpen]);
-
-  const NavLinkClasses = "text-gray-700 hover:text-blue-600 transition";
 
   return (
     <header ref={headerRef} className="sticky top-0 bg-white shadow-sm z-50">
@@ -56,11 +42,13 @@ export function Header() {
           >
             <img
               src={logo}
-              alt="Logo Senior Taxi"
+              alt=""
+              width={40}
+              height={40}
               className="w-10 h-10 rounded-lg object-contain"
             />
             <div>
-              <h1 className="font-bold text-xl">Senior Taxi Ostrava</h1>
+              <p className="font-bold text-xl">Senior Taxi Ostrava</p>
               <p className="text-xs text-gray-600">
                 Pohodlná přeprava seniorů
               </p>
@@ -68,17 +56,17 @@ export function Header() {
           </a>
 
           {/* Desktop menu */}
-          <nav className="hidden md:flex items-center gap-6">
-            <Link to="/media" className={NavLinkClasses}>
+          <nav className="hidden md:flex items-center gap-6" aria-label="Hlavní menu">
+            <Link to="/media" className={navLinkClasses}>
               Média
             </Link>
-            <Link to="/sluzby" className={NavLinkClasses}>
+            <Link to="/sluzby" className={navLinkClasses}>
               Služby
             </Link>
-            <Link to="/klienti" className={NavLinkClasses}>
+            <Link to="/klienti" className={navLinkClasses}>
               Klienti
             </Link>
-            <Link to="/kontakt" className={NavLinkClasses}>
+            <Link to="/kontakt" className={navLinkClasses}>
               Kontakt
             </Link>
           </nav>
@@ -88,17 +76,21 @@ export function Header() {
             <a
               href="mailto:info@seniortaxiostrava.cz"
               className="flex items-center gap-2 text-blue-600 hover:text-blue-700"
+              aria-label="Napsat e-mail na info@seniortaxiostrava.cz"
             >
-              <Mail size={18} />
-              <span>info@seniortaxiostrava.cz</span>
+              <Mail size={18} aria-hidden="true" />
+              {/* Na tabletu by se adresa vedle menu nevešla */}
+              <span className="hidden lg:inline">info@seniortaxiostrava.cz</span>
             </a>
           </div>
 
           {/* Mobile menu button */}
           <button
-            className="md:hidden text-gray-700"
+            className="md:hidden text-gray-700 p-2 -mr-2"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Menu"
+            aria-label={mobileMenuOpen ? "Zavřít menu" : "Otevřít menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
             type="button"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -107,18 +99,18 @@ export function Header() {
 
         {/* Mobile menu */}
         {mobileMenuOpen && (
-          <nav className="md:hidden py-4 border-t">
+          <nav id="mobile-menu" className="md:hidden py-4 border-t" aria-label="Hlavní menu">
             <div className="flex flex-col gap-4">
-              <Link to="/media" className={`${NavLinkClasses} text-left`}>
+              <Link to="/media" className={`${navLinkClasses} text-left`}>
                 Média
               </Link>
-              <Link to="/sluzby" className={`${NavLinkClasses} text-left`}>
+              <Link to="/sluzby" className={`${navLinkClasses} text-left`}>
                 Služby
               </Link>
-              <Link to="/klienti" className={`${NavLinkClasses} text-left`}>
+              <Link to="/klienti" className={`${navLinkClasses} text-left`}>
                 Klienti
               </Link>
-              <Link to="/kontakt" className={`${NavLinkClasses} text-left`}>
+              <Link to="/kontakt" className={`${navLinkClasses} text-left`}>
                 Kontakt
               </Link>
 
@@ -126,7 +118,7 @@ export function Header() {
                 href="mailto:info@seniortaxiostrava.cz"
                 className="flex items-center gap-2 text-blue-600"
               >
-                <Mail size={18} />
+                <Mail size={18} aria-hidden="true" />
                 <span>info@seniortaxiostrava.cz</span>
               </a>
             </div>
