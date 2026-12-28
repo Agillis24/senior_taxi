@@ -1,4 +1,5 @@
 import { Phone } from "lucide-react";
+import { PHONE, PHONE_LABEL } from "../contact";
 import hero640 from "../assets/hero-640.webp";
 import hero960 from "../assets/hero-960.webp";
 import hero1440 from "../assets/hero-1440.webp";
@@ -43,11 +44,11 @@ export function Hero() {
             </p>
 
             <a
-              href="tel:+420608771144"
+              href={`tel:${PHONE}`}
               className="inline-flex items-center justify-center bg-blue-600 text-white px-12 py-5 rounded-lg hover:bg-blue-700 transition gap-3 text-lg font-semibold shadow-lg"
             >
               <Phone size={24} aria-hidden="true" />
-              +420 608 771 144
+              {PHONE_LABEL}
             </a>
           </div>
         </div>

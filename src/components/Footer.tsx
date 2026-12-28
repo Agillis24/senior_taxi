@@ -1,6 +1,7 @@
 import { Phone, Mail, MapPin, Facebook, Instagram } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { PHONE, PHONE_LABEL } from "../contact";
 
 export function Footer() {
   // HTML vzniká při buildu, aktuální rok proto doplní až prohlížeč
@@ -82,10 +83,10 @@ export function Footer() {
               <li className="flex items-center gap-2 text-gray-400">
                 <Phone size={16} aria-hidden="true" />
                 <a
-                  href="tel:+420608771144"
+                  href={`tel:${PHONE}`}
                   className="hover:text-white transition"
                 >
-                  +420 608 771 144
+                  {PHONE_LABEL}
                 </a>
               </li>
 

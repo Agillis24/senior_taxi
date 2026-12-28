@@ -1,6 +1,8 @@
 // Jediné místo pro stránky webu a jejich SEO. Používá ho router (App.tsx),
 // aktualizace hlavičky při přechodu mezi stránkami i build (scripts/copy-routes.mjs).
 
+import { PHONE } from "./contact";
+
 const DOMAIN = "https://seniortaxiostrava.cz";
 const SITE_NAME = "Senior Taxi Ostrava";
 const ROBOTS = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
@@ -69,7 +71,7 @@ const BUSINESS = {
   legalName: "Autodoprava Luzar s.r.o.",
   url: `${DOMAIN}/`,
   email: "info@seniortaxiostrava.cz",
-  telephone: "+420608771144",
+  telephone: PHONE,
   image: `${DOMAIN}/og.jpg`,
   vatID: "CZ22241833",
   areaServed: "Moravskoslezský kraj",
