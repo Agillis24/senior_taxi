@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import { updateHead } from "../seo";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
+import { ForMunicipalities } from "./ForMunicipalities";
 import { Media } from "./Media";
 import { HowItWorks } from "./HowItWorks";
 import { Services } from "./Services";
@@ -44,14 +45,19 @@ export function OnePage({ sectionId }: Props) {
   }, [sectionId, location.key]);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <Header />
       <main>
         <Hero />
-        <Media />
-        <HowItWorks />
-        <Services />
+        <ForMunicipalities />
         <Clients />
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid gap-12 border-b py-10 sm:grid-cols-2 lg:py-14">
+            <HowItWorks />
+            <Services />
+          </div>
+        </div>
+        <Media />
         <Contact />
       </main>
       <Footer />

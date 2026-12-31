@@ -2,6 +2,10 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
+import "@fontsource/barlow/latin-400.css";
+import "@fontsource/barlow/latin-ext-400.css";
+import "@fontsource/barlow/latin-600.css";
+import "@fontsource/barlow/latin-ext-600.css";
 import "./index.css";
 
 const root = document.getElementById("root")!;

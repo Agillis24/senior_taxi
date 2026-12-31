@@ -1,53 +1,53 @@
-import { Mail } from "lucide-react";
+import { COMPANY, EMAIL, PHONE, PHONE_LABEL } from "../contact";
+
+const linkClasses =
+  "font-semibold underline decoration-white/50 underline-offset-4 hover:decoration-white";
 
 export function Contact() {
-  return (
-    <section id="kontakt" className="py-20 bg-white">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Chtěli byste Senior Taxi i u Vás?
-          </h2>
+  const details = [
+    {
+      label: "Sídlo",
+      // PSČ a město drží na jednom řádku
+      value: `${COMPANY.street}, ${`${COMPANY.postalCode} ${COMPANY.city}`.replace(/ /g, "\u00a0")}`,
+    },
+    { label: "IČO", value: COMPANY.ico },
+    { label: "DIČ", value: COMPANY.dic },
+    { label: "Jednatel", value: COMPANY.director },
+  ];
 
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Napište nám – rádi vysvětlíme možnosti spolupráce.
+  return (
+    <section id="kontakt" className="bg-brand text-white">
+      <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-20">
+        <div>
+          <h2 className="text-3xl font-semibold leading-tight text-balance lg:text-4xl">
+            Chcete senior taxi i&nbsp;u&nbsp;vás?
+          </h2>
+          <p className="mt-4 max-w-md text-lg">
+            Napište nám, kde byste chtěli službu zavést. Odpovíme
+            do&nbsp;24&nbsp;hodin.
+          </p>
+          <p className="mt-6 text-lg sm:text-2xl">
+            <a href={`mailto:${EMAIL}`} className={linkClasses}>
+              {EMAIL}
+            </a>
+          </p>
+          <p className="mt-3 text-lg sm:text-2xl">
+            <a href={`tel:${PHONE}`} className={linkClasses}>
+              {PHONE_LABEL}
+            </a>
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto">
-          {/* Velký modrý box – email info */}
-          <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-5 sm:p-10 rounded-2xl text-center text-white shadow-xl">
-            <h3 className="text-2xl font-bold">Napište nám</h3>
-            <p className="text-blue-100 mt-2 mb-6 text-lg">
-              Odpovíme do 24 hodin
-            </p>
-
-            {/* wrapper: vždy vycentruje */}
-            <div className="flex justify-center">
-              <a
-                href="mailto:info@seniortaxiostrava.cz"
-                className="
-                  w-full max-w-md
-                  flex items-center justify-center gap-2 sm:gap-3
-                  bg-white text-blue-600
-                  px-3 sm:px-10 py-4
-                  rounded-lg
-                  hover:bg-gray-100 transition
-                  font-bold text-sm min-[360px]:text-base sm:text-lg
-                  shadow-lg
-                  mx-auto
-                  focus:outline-none focus:ring-2 focus:ring-white/70 focus:ring-offset-2 focus:ring-offset-blue-700
-                "
-              >
-                <Mail size={22} className="shrink-0" aria-hidden="true" />
-                <span className="break-all">info@seniortaxiostrava.cz</span>
-              </a>
-            </div>
-
-            <p className="text-blue-100/90 text-sm mt-8">
-              Nebo nám rovnou napište, kde chcete službu zavést (město/obec/organizace).
-            </p>
-          </div>
+        <div>
+          <h3 className="text-xl font-semibold">{COMPANY.name}</h3>
+          <dl className="mt-4">
+            {details.map(({ label, value }) => (
+              <div key={label} className="flex gap-4 border-t border-white/25 py-3">
+                <dt className="w-24 flex-none">{label}</dt>
+                <dd className="font-semibold">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

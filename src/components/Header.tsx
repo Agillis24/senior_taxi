@@ -1,10 +1,15 @@
-import { Mail, Menu, Phone, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import logo from "../assets/logo.webp";
 import { PHONE, PHONE_LABEL } from "../contact";
 
-const navLinkClasses = "text-gray-700 hover:text-blue-600 transition";
+const navLinks = [
+  { to: "/pro-mesta-a-obce", label: "Pro města a obce" },
+  { to: "/klienti", label: "Partneři" },
+  { to: "/media", label: "Média" },
+  { to: "/kontakt", label: "Kontakt" },
+];
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -32,66 +37,36 @@ export function Header() {
   }, []);
 
   return (
-    <header ref={headerRef} className="sticky top-0 bg-white shadow-sm z-50">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between gap-3 py-4">
+    <header ref={headerRef} className="sticky top-0 z-50 border-b bg-white">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex items-center justify-between gap-3 py-3">
           {/* LOGO – vždy hard reload */}
           <a
             href="/"
-            className="flex items-center gap-3 text-left"
+            className="flex items-center gap-3"
             aria-label="Přejít na úvodní stránku"
           >
-            <img
-              src={logo}
-              alt=""
-              width={40}
-              height={40}
-              className="w-10 h-10 rounded-lg object-contain"
-            />
-            <div>
-              {/* Na mobilu dva řádky bez podtitulku, aby se vešlo tlačítko Zavolat */}
-              <p className="font-bold text-lg leading-tight whitespace-nowrap sm:text-xl">
-                Senior Taxi <br className="sm:hidden" />
-                Ostrava
-              </p>
-              <p className="hidden sm:block text-xs text-gray-600">
-                Pohodlná přeprava seniorů
-              </p>
-            </div>
+            <img src={logo} alt="" width={48} height={48} className="h-12 w-12" />
+            {/* Na mobilu dva řádky, aby se vešlo tlačítko Zavolat */}
+            <span className="text-lg font-semibold leading-tight whitespace-nowrap sm:text-xl">
+              Senior Taxi <br className="sm:hidden" />
+              Ostrava
+            </span>
           </a>
 
-          {/* Desktop menu */}
-          <nav className="hidden md:flex items-center gap-6" aria-label="Hlavní menu">
-            <Link to="/media" className={navLinkClasses}>
-              Média
-            </Link>
-            <Link to="/sluzby" className={navLinkClasses}>
-              Služby
-            </Link>
-            <Link to="/klienti" className={navLinkClasses}>
-              Klienti
-            </Link>
-            <Link to="/kontakt" className={navLinkClasses}>
-              Kontakt
-            </Link>
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Hlavní menu">
+            {navLinks.map(({ to, label }) => (
+              <Link key={to} to={to} className="py-2 hover:text-brand transition">
+                {label}
+              </Link>
+            ))}
           </nav>
 
-          {/* Kontakt vpravo */}
           <div className="flex items-center gap-2 sm:gap-4">
-            <a
-              href="mailto:info@seniortaxiostrava.cz"
-              className="hidden lg:flex items-center gap-2 text-blue-600 hover:text-blue-700"
-              aria-label="Napsat e-mail na info@seniortaxiostrava.cz"
-            >
-              <Mail size={18} aria-hidden="true" />
-              {/* Na užších obrazovkách by se celá adresa vedle menu nevešla */}
-              <span className="hidden xl:inline">info@seniortaxiostrava.cz</span>
-            </a>
-
             {/* Hlavička je přilepená nahoře, takže zavolat jde z kteréhokoli místa stránky */}
             <a
               href={`tel:${PHONE}`}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-blue-600 px-3 py-2.5 font-semibold text-white hover:bg-blue-700 transition"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border-2 border-brand px-3 py-2 font-semibold text-brand hover:bg-brand hover:text-white transition"
               aria-label={`Zavolat ${PHONE_LABEL}`}
             >
               <Phone size={18} className="hidden min-[360px]:block" aria-hidden="true" />
@@ -99,50 +74,26 @@ export function Header() {
               <span className="hidden md:inline">{PHONE_LABEL}</span>
             </a>
 
-            {/* Mobile menu button */}
             <button
-              className="md:hidden text-gray-700 p-2 -mr-2"
+              className="lg:hidden p-2 -mr-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Zavřít menu" : "Otevřít menu"}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
               type="button"
             >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
             </button>
           </div>
         </div>
 
-        {/* Mobile menu */}
         {mobileMenuOpen && (
-          <nav id="mobile-menu" className="md:hidden py-4 border-t" aria-label="Hlavní menu">
-            <div className="flex flex-col gap-4">
-              <Link to="/media" className={`${navLinkClasses} text-left`}>
-                Média
+          <nav id="mobile-menu" className="lg:hidden border-t py-2" aria-label="Hlavní menu">
+            {navLinks.map(({ to, label }) => (
+              <Link key={to} to={to} className="block py-3 text-lg hover:text-brand">
+                {label}
               </Link>
-              <Link to="/sluzby" className={`${navLinkClasses} text-left`}>
-                Služby
-              </Link>
-              <Link to="/klienti" className={`${navLinkClasses} text-left`}>
-                Klienti
-              </Link>
-              <Link to="/kontakt" className={`${navLinkClasses} text-left`}>
-                Kontakt
-              </Link>
-
-              <a href={`tel:${PHONE}`} className="flex items-center gap-2 text-blue-600">
-                <Phone size={18} aria-hidden="true" />
-                <span>{PHONE_LABEL}</span>
-              </a>
-
-              <a
-                href="mailto:info@seniortaxiostrava.cz"
-                className="flex items-center gap-2 text-blue-600"
-              >
-                <Mail size={18} aria-hidden="true" />
-                <span>info@seniortaxiostrava.cz</span>
-              </a>
-            </div>
+            ))}
           </nav>
         )}
       </div>
