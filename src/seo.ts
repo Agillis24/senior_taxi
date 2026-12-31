@@ -1,7 +1,7 @@
 // Jediné místo pro stránky webu a jejich SEO. Používá ho router (App.tsx),
 // aktualizace hlavičky při přechodu mezi stránkami i build (scripts/copy-routes.mjs).
 
-import { PHONE } from "./contact";
+import { COMPANY, EMAIL, PHONE } from "./contact";
 
 const DOMAIN = "https://seniortaxiostrava.cz";
 const SITE_NAME = "Senior Taxi Ostrava";
@@ -20,9 +20,17 @@ export const PAGES: Record<string, Page> = {
     sectionId: null,
     title: "Senior Taxi Ostrava | Doprava seniorů pro města a obce",
     description:
-      "Bezpečná doprava seniorů v Ostravě a okolí. Spolehlivě, bezpečně a s respektem. Kontakt: info@seniortaxiostrava.cz.",
+      "Zajišťujeme provoz senior taxi pro města, obce a organizace: vozidla, řidiči, dispečink, evidence jízd a měsíční vyúčtování.",
     keywords:
       "senior taxi ostrava, doprava senioru, preprava senioru, senior taxi moravskoslezsky kraj, bezpecna preprava senioru",
+  },
+  "/pro-mesta-a-obce": {
+    sectionId: "pro-mesta-a-obce",
+    title: "Pro města a obce | Senior Taxi Ostrava",
+    description:
+      "Senior taxi pro vaše město nebo obec: rozsah podle potřeb, GPS a elektronická kniha jízd, pravidelný reporting a pojištěná vozidla.",
+    keywords:
+      "senior taxi pro mesta a obce, provozovatel senior taxi, senior taxi pro obec, doprava senioru pro mesta",
   },
   "/sluzby": {
     sectionId: "sluzby",
@@ -41,7 +49,7 @@ export const PAGES: Record<string, Page> = {
   },
   "/klienti": {
     sectionId: "klienti",
-    title: "Klienti | Senior Taxi Ostrava",
+    title: "Partneři | Senior Taxi Ostrava",
     description:
       "Města a organizace, se kterými spolupracujeme. Senior Taxi – důraz na bezpečí, kvalitu a spolehlivost.",
     keywords: "klienti senior taxi, mesta a obce senior taxi, spoluprace senior taxi",
@@ -68,18 +76,18 @@ const BUSINESS = {
   "@type": "LocalBusiness",
   "@id": `${DOMAIN}/#business`,
   name: SITE_NAME,
-  legalName: "Autodoprava Luzar s.r.o.",
+  legalName: COMPANY.name,
   url: `${DOMAIN}/`,
-  email: "info@seniortaxiostrava.cz",
+  email: EMAIL,
   telephone: PHONE,
   image: `${DOMAIN}/og.jpg`,
-  vatID: "CZ22241833",
+  vatID: COMPANY.dic,
   areaServed: "Moravskoslezský kraj",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Krůčkova 359/7, Svinov",
-    postalCode: "721 00",
-    addressLocality: "Ostrava",
+    streetAddress: COMPANY.street,
+    postalCode: COMPANY.postalCode,
+    addressLocality: COMPANY.city,
     addressCountry: "CZ",
   },
   sameAs: [

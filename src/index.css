@@ -2,34 +2,65 @@
 @import "tailwindcss" source(none);
 @source "./components/*.tsx";
 
-@theme {
-  --radius-lg: 0.625rem;
-  --radius-xl: 0.875rem;
-  --animate-hero-intro: hero-intro 900ms ease-out both;
+/* Náhradní písmo se šířkou a výškou Barlow, aby text při načtení písma neposkočil */
+@font-face {
+  font-family: "Barlow Fallback";
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 94.6%;
+  ascent-override: 105.7%;
+  descent-override: 21.1%;
+  line-gap-override: 0%;
+}
 
-  @keyframes hero-intro {
-    from {
-      opacity: 0;
-      transform: translateY(12px) scale(0.985);
-      filter: blur(6px);
-    }
-  }
+@font-face {
+  font-family: "Barlow Fallback";
+  font-weight: 600;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  size-adjust: 90.4%;
+  ascent-override: 110.6%;
+  descent-override: 22.1%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-sans: "Barlow", "Barlow Fallback", ui-sans-serif, system-ui, sans-serif;
+
+  /* Modrá z loga, žlutá z polepu vozů */
+  --color-brand: #0060a0;
+  --color-brand-dark: #004a7c;
+  --color-taxi: #f7b500;
+  --color-ink: #14222e;
+  --color-muted: #52606c;
+  --color-line: #d9dee2;
+}
+
+/* Taxi šachovnice z boku vozu */
+@utility checker {
+  height: 14px;
+  background: repeating-conic-gradient(#111 0 25%, var(--color-taxi) 0 50%) 0 0 / 14px 14px;
 }
 
 @layer base {
   * {
-    border-color: rgb(0 0 0 / 0.1);
+    border-color: var(--color-line);
   }
 
   body {
     background-color: #fff;
-    color: oklch(0.145 0 0);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   button:not(:disabled) {
     cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-taxi);
+    outline-offset: 2px;
   }
 
   /* Odsazení cíle scrollu pod sticky hlavičku; --header-h nastavuje Header.tsx */

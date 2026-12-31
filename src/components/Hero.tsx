@@ -1,56 +1,90 @@
-import { Phone } from "lucide-react";
-import { PHONE, PHONE_LABEL } from "../contact";
-import hero640 from "../assets/hero-640.webp";
-import hero960 from "../assets/hero-960.webp";
-import hero1440 from "../assets/hero-1440.webp";
+import { Link } from "react-router-dom";
+import { COMPANY, EMAIL, PHONE, PHONE_LABEL } from "../contact";
+import car480 from "../assets/vuz-480.webp";
+import car800 from "../assets/vuz-800.webp";
+import car1200 from "../assets/vuz-1200.webp";
 
+const linkClasses = "hover:text-brand hover:underline underline-offset-4";
+
+/** Úvod v podobě vizitky: nabídka, vůz na taxi šachovnici a identifikace firmy. */
 export function Hero() {
-  return (
-    <section className="relative bg-white py-20">
-      <div className="container mx-auto px-4">
-        <div className="grid gap-12 items-center md:grid-cols-2">
-          {/* Obrázek – na mobilu první */}
-          <div className="order-1 md:order-2 relative w-full rounded-2xl overflow-hidden bg-white">
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-blue-50 via-transparent to-blue-100 opacity-60" />
+  const details = [
+    { label: "Provozovatel", value: COMPANY.name },
+    { label: "IČO", value: COMPANY.ico },
+    {
+      label: "Telefon",
+      value: (
+        <a href={`tel:${PHONE}`} className={linkClasses}>
+          {PHONE_LABEL}
+        </a>
+      ),
+    },
+    {
+      label: "E-mail",
+      value: (
+        <a href={`mailto:${EMAIL}`} className={linkClasses}>
+          {EMAIL}
+        </a>
+      ),
+    },
+  ];
 
-            <div className="w-full aspect-[16/9] md:aspect-[4/3] lg:aspect-[16/9]">
+  return (
+    <section className="bg-brand">
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-12 lg:py-16">
+        <div className="overflow-hidden rounded-lg bg-white shadow-2xl">
+          <div className="grid items-end gap-x-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+            <div className="px-5 pt-8 pb-4 sm:px-10 sm:pt-12 lg:self-center lg:pr-0 lg:pb-12">
+              <h1 className="text-[2rem] font-semibold leading-[1.1] text-balance sm:text-[2.75rem] lg:text-[2.5rem] xl:text-5xl">
+                Senior taxi pro města, obce a&nbsp;organizace
+              </h1>
+
+              <p className="mt-5 max-w-lg text-lg text-muted">
+                Zajišťujeme provoz služby od vozidel a&nbsp;řidičů přes dispečink
+                až po evidenci jízd a&nbsp;měsíční vyúčtování.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <Link
+                  to="/kontakt"
+                  className="rounded-md bg-brand px-6 py-3.5 text-lg font-semibold text-white hover:bg-brand-dark transition"
+                >
+                  Poptat spolupráci
+                </Link>
+                <Link
+                  to="/pro-mesta-a-obce"
+                  className="py-2 font-semibold text-brand underline underline-offset-4 hover:text-brand-dark"
+                >
+                  Co zajistíme
+                </Link>
+              </div>
+            </div>
+
+            <div className="px-4 sm:px-10 lg:pt-10 lg:pl-0 lg:pr-8">
               <img
-                src={hero960}
-                srcSet={`${hero640} 640w, ${hero960} 960w, ${hero1440} 1440w`}
-                sizes="(min-width: 768px) 50vw, 100vw"
-                width={1440}
-                height={810}
-                alt="Vůz Senior Taxi a dvojice seniorů před mapou Moravskoslezského kraje"
-                className="relative w-full h-full object-contain object-right motion-safe:animate-hero-intro"
+                src={car800}
+                srcSet={`${car480} 480w, ${car800} 800w, ${car1200} 1200w`}
+                sizes="(min-width: 1200px) 560px, (min-width: 1024px) 48vw, 92vw"
+                width={1200}
+                height={706}
+                alt="Vůz s polepem Senior taxi – doprava pro seniory a dvojice seniorů"
+                className="mx-auto h-auto w-full max-w-xl"
                 // React 18 zná atribut jen v zápisu malými písmeny
                 {...{ fetchpriority: "high" }}
               />
             </div>
           </div>
 
-          {/* Text – na mobilu druhý */}
-          <div className="order-2 md:order-1">
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-              SENIOR TAXI OSTRAVA
-            </h1>
+          <div className="checker" />
 
-            <p className="text-lg text-gray-600 mb-4 max-w-xl">
-              Bezpečná a spolehlivá doprava seniorů v Ostravě a okolí.
-            </p>
-
-            <p className="text-sm md:text-base text-gray-500 mb-8 max-w-xl">
-              S důrazem na lidský přístup, transparentní evidenci jízd a
-              spolehlivý provoz pro města a organizace.
-            </p>
-
-            <a
-              href={`tel:${PHONE}`}
-              className="inline-flex items-center justify-center bg-blue-600 text-white px-12 py-5 rounded-lg hover:bg-blue-700 transition gap-3 text-lg font-semibold shadow-lg"
-            >
-              <Phone size={24} aria-hidden="true" />
-              {PHONE_LABEL}
-            </a>
-          </div>
+          <dl className="grid gap-x-8 gap-y-2 px-5 py-6 sm:grid-cols-2 sm:gap-y-4 sm:px-10 lg:grid-cols-[auto_auto_auto_auto] lg:justify-between">
+            {details.map(({ label, value }) => (
+              <div key={label} className="items-baseline gap-2 min-[375px]:flex sm:block">
+                <dt className="w-[5.5rem] flex-none text-[0.9375rem] text-muted sm:w-auto">{label}</dt>
+                <dd className="font-semibold">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

@@ -1,86 +1,75 @@
 import jihLogo from "../assets/jih.webp";
 import porubaLogo from "../assets/poruba.webp";
 import valmezLogo from "../assets/valmez.webp";
+import { Section } from "./Section";
+
+const clients = [
+  {
+    name: "Město Valašské Meziříčí",
+    logo: valmezLogo,
+    phone: "+420 775 896 947",
+    url: "https://www.valasskemezirici.cz/novinky-v-senior-taxi-valmez/d-59680",
+  },
+  {
+    name: "Centrum sociálních služeb\u00a0Jih",
+    logo: jihLogo,
+  },
+  {
+    // \u2060 brání zalomení u spojovníku
+    name: "Městský obvod Ostrava\u2060-\u2060Poruba",
+    logo: porubaLogo,
+    phone: "+420 602 872 003",
+    url: "https://poruba.ostrava.cz/cs/o-porube/senior-expres-poruba",
+  },
+];
 
 export function Clients() {
-  const clients = [
-    {
-      name: "Město Valašské Meziříčí",
-      logo: valmezLogo,
-      phone: "+420 775 896 947",
-      url: "https://www.valasskemezirici.cz/novinky-v-senior-taxi-valmez/d-59680",
-    },
-    {
-      name: "Centrum sociálních služeb Jih",
-      logo: jihLogo,
-    },
-    {
-      name: "Městský obvod Ostrava - Poruba",
-      logo: porubaLogo,
-      phone: "+420 602 872 003",
-      url: "https://poruba.ostrava.cz/cs/o-porube/senior-expres-poruba",
-    },
-  ];
-
   return (
-    <section id="klienti" className="py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Partneři služby Senior Taxi
-          </h2>
-
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Pomáháme samosprávám a sociálním organizacím provozovat dostupnou
-            dopravu pro seniory. Spolupráce je nastavitelná podle potřeb
-            města/obce/organizace – s důrazem na transparentní evidenci a
-            spolehlivý provoz.
-          </p>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-3">
-          {clients.map((client) => (
-            <div
-              key={client.name}
-              className="relative flex flex-col items-center justify-center bg-white rounded-xl p-8 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition"
-            >
-              <img
-                src={client.logo}
-                alt=""
-                width={282}
-                height={282}
-                className="h-20 md:h-24 lg:h-28 w-auto object-contain mb-4"
-                loading="lazy"
-              />
-
-              <p className="text-sm text-gray-600 text-center font-medium">
-                {client.url ? (
-                  // after:inset-0 roztáhne odkaz na celou kartu, telefon zůstává samostatný odkaz
+    <Section
+      id="klienti"
+      title="Partneři"
+      intro="Města a organizace, se kterými na službě pro seniory spolupracujeme."
+    >
+      <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
+        {clients.map((client) => (
+          <li key={client.name} className="flex items-center gap-5 sm:block">
+            <img
+              src={client.logo}
+              alt=""
+              width={282}
+              height={282}
+              className="h-20 w-20 flex-none object-contain sm:h-28 sm:w-28"
+              loading="lazy"
+            />
+            <div className="sm:mt-4">
+              <p className="font-semibold">{client.name}</p>
+              {client.phone && (
+                <p className="mt-1">
+                  <a
+                    href={`tel:${client.phone.replace(/\s+/g, "")}`}
+                    className="text-muted hover:text-brand hover:underline underline-offset-4"
+                  >
+                    {client.phone}
+                  </a>
+                </p>
+              )}
+              {client.url && (
+                <p className="mt-1">
                   <a
                     href={client.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="after:absolute after:inset-0 after:rounded-xl"
+                    aria-label={`O službě na webu: ${client.name}`}
+                    className="text-brand underline underline-offset-4 hover:text-brand-dark"
                   >
-                    {client.name}
+                    O službě na webu
                   </a>
-                ) : (
-                  client.name
-                )}
-              </p>
-
-              {client.phone && (
-                <a
-                  href={`tel:${client.phone.replace(/\s+/g, "")}`}
-                  className="relative z-10 mt-3 inline-flex items-center justify-center rounded-full bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700 hover:bg-blue-100 transition"
-                >
-                  {client.phone}
-                </a>
+                </p>
               )}
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
